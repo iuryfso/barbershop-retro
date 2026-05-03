@@ -1,0 +1,772 @@
+/**
+ * ESTILOS DO SISTEMA DE AGENDAMENTO - Barbearia Clássica
+ * Wizard de agendamento e fluxo de pagamento Pix
+ */
+
+/* ============================================
+   PROGRESSO DO AGENDAMENTO
+   ============================================ */
+.booking-progress {
+    margin-bottom: var(--space-3xl);
+    overflow-x: auto;
+    padding-bottom: var(--space-md);
+}
+
+.booking-progress__list {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-xs);
+    min-width: 500px;
+}
+
+.booking-progress__step {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-md) var(--space-lg);
+    border-radius: var(--border-radius-md);
+    background-color: var(--bg-secondary);
+    color: var(--text-secondary);
+    transition: all var(--transition-fast);
+}
+
+.booking-progress__step.active {
+    background-color: var(--accent-primary);
+    color: var(--color-primary);
+}
+
+.booking-progress__step.completed {
+    background-color: var(--color-success);
+    color: var(--text-light);
+}
+
+.booking-progress__number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background-color: currentColor;
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--font-size-small);
+}
+
+.booking-progress__step.active .booking-progress__number,
+.booking-progress__step.completed .booking-progress__number {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.booking-progress__label {
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-medium);
+    white-space: nowrap;
+}
+
+/* ============================================
+   ETAPAS DO AGENDAMENTO
+   ============================================ */
+.booking-step {
+    border: none;
+    padding: 0;
+    animation: fadeIn var(--transition-normal);
+}
+
+.booking-step[hidden] {
+    display: none;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.booking-step__title {
+    font-size: var(--font-size-h3);
+    margin-bottom: var(--space-sm);
+    text-align: center;
+}
+
+.booking-step__description {
+    text-align: center;
+    color: var(--text-secondary);
+    margin-bottom: var(--space-2xl);
+}
+
+.booking-step__actions {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-md);
+    margin-top: var(--space-2xl);
+    padding-top: var(--space-xl);
+    border-top: 1px solid var(--border-color);
+}
+
+/* ============================================
+   OPÇÕES DE SERVIÇO
+   ============================================ */
+.service-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-lg);
+}
+
+.service-option {
+    cursor: pointer;
+}
+
+.service-option input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.service-option__card {
+    display: flex;
+    align-items: center;
+    gap: var(--space-lg);
+    padding: var(--space-xl);
+    background-color: var(--bg-secondary);
+    border: 2px solid transparent;
+    border-radius: var(--border-radius-md);
+    transition: all var(--transition-fast);
+}
+
+.service-option input:checked + .service-option__card,
+.service-option__card:hover {
+    border-color: var(--accent-primary);
+    background-color: rgba(201, 169, 98, 0.05);
+}
+
+.service-option input:focus + .service-option__card {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+}
+
+.service-option--featured {
+    position: relative;
+}
+
+.service-option__badge {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--accent-primary);
+    color: var(--color-primary);
+    padding: var(--space-xs) var(--space-md);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    text-transform: uppercase;
+    letter-spacing: var(--letter-spacing-wide);
+    border-radius: var(--border-radius-sm);
+    z-index: 1;
+}
+
+.service-option__icon {
+    flex-shrink: 0;
+    color: var(--accent-primary);
+}
+
+.service-option__content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+}
+
+.service-option__name {
+    font-family: var(--font-heading);
+    font-size: var(--font-size-h5);
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-primary);
+}
+
+.service-option__meta {
+    font-size: var(--font-size-small);
+    color: var(--text-secondary);
+}
+
+/* ============================================
+   OPÇÕES DE BARBEIRO
+   ============================================ */
+.barber-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-lg);
+}
+
+.barber-option {
+    cursor: pointer;
+}
+
+.barber-option input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.barber-option__card {
+    display: flex;
+    align-items: center;
+    gap: var(--space-lg);
+    padding: var(--space-lg);
+    background-color: var(--bg-secondary);
+    border: 2px solid transparent;
+    border-radius: var(--border-radius-md);
+    transition: all var(--transition-fast);
+}
+
+.barber-option input:checked + .barber-option__card {
+    border-color: var(--accent-primary);
+    background-color: rgba(201, 169, 98, 0.05);
+}
+
+.barber-option__card:hover {
+    border-color: var(--border-color-dark);
+}
+
+.barber-option__image {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.barber-option__icon {
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--bg-primary);
+    border-radius: 50%;
+    color: var(--accent-primary);
+    flex-shrink: 0;
+}
+
+.barber-option__content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+}
+
+.barber-option__name {
+    font-family: var(--font-heading);
+    font-size: var(--font-size-h5);
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-primary);
+}
+
+.barber-option__specialty {
+    font-size: var(--font-size-small);
+    color: var(--accent-primary);
+}
+
+.barber-option__experience {
+    font-size: var(--font-size-xs);
+    color: var(--text-secondary);
+}
+
+.barber-option--any .barber-option__card {
+    justify-content: center;
+    text-align: center;
+}
+
+/* ============================================
+   SELETOR DE DATA E HORA
+   ============================================ */
+.datetime-selector {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: var(--space-2xl);
+}
+
+.form-label {
+    display: block;
+    font-weight: var(--font-weight-medium);
+    margin-bottom: var(--space-sm);
+    color: var(--text-primary);
+}
+
+.form-input {
+    width: 100%;
+    padding: var(--space-md);
+    border: 2px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    transition: border-color var(--transition-fast);
+}
+
+.form-input:focus {
+    border-color: var(--accent-primary);
+}
+
+.form-hint {
+    font-size: var(--font-size-small);
+    color: var(--text-secondary);
+    margin-top: var(--space-xs);
+}
+
+.time-slots {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-sm);
+}
+
+.time-slot {
+    padding: var(--space-md);
+    border: 2px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-weight: var(--font-weight-medium);
+    text-align: center;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.time-slot:hover:not(.time-slot--disabled) {
+    border-color: var(--accent-primary);
+}
+
+.time-slot.selected {
+    background-color: var(--accent-primary);
+    border-color: var(--accent-primary);
+    color: var(--color-primary);
+}
+
+.time-slot--disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background-color: var(--bg-secondary);
+}
+
+.time-slots__hint {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: var(--text-secondary);
+    padding: var(--space-xl);
+}
+
+/* ============================================
+   FORMULÁRIO DE DADOS
+   ============================================ */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-lg);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group--full {
+    grid-column: 1 / -1;
+}
+
+.required {
+    color: var(--color-error);
+}
+
+.form-optional {
+    font-weight: var(--font-weight-regular);
+    color: var(--text-secondary);
+    font-size: var(--font-size-small);
+}
+
+.form-textarea {
+    width: 100%;
+    padding: var(--space-md);
+    border: 2px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    resize: vertical;
+    min-height: 100px;
+    transition: border-color var(--transition-fast);
+}
+
+.form-textarea:focus {
+    border-color: var(--accent-primary);
+}
+
+.form-error {
+    font-size: var(--font-size-small);
+    color: var(--color-error);
+    margin-top: var(--space-xs);
+    min-height: 20px;
+}
+
+/* Honeypot anti-spam */
+.form-honeypot {
+    position: absolute;
+    left: -9999px;
+    opacity: 0;
+}
+
+/* ============================================
+   RESUMO DO AGENDAMENTO
+   ============================================ */
+.booking-summary {
+    background-color: var(--bg-secondary);
+    border-radius: var(--border-radius-md);
+    padding: var(--space-xl);
+    margin-bottom: var(--space-2xl);
+}
+
+.booking-summary__title {
+    font-size: var(--font-size-h4);
+    margin-bottom: var(--space-lg);
+    text-align: center;
+}
+
+.booking-summary__content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+.summary-item {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: var(--space-sm);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.summary-item__label {
+    color: var(--text-secondary);
+}
+
+.summary-item__value {
+    font-weight: var(--font-weight-medium);
+    color: var(--text-primary);
+}
+
+.summary-item--total {
+    padding-top: var(--space-md);
+    border-top: 2px solid var(--accent-primary);
+    border-bottom: none;
+}
+
+.summary-item--total .summary-item__label,
+.summary-item--total .summary-item__value {
+    font-family: var(--font-heading);
+    font-size: var(--font-size-h4);
+    font-weight: var(--font-weight-bold);
+    color: var(--accent-primary);
+}
+
+/* ============================================
+   PAGAMENTO PIX
+   ============================================ */
+.payment-section {
+    background-color: var(--bg-secondary);
+    border-radius: var(--border-radius-md);
+    padding: var(--space-xl);
+}
+
+.payment-section__title {
+    font-size: var(--font-size-h4);
+    margin-bottom: var(--space-lg);
+    text-align: center;
+}
+
+.pix-payment {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-xl);
+}
+
+.pix-qr {
+    width: 200px;
+    height: 200px;
+    background-color: var(--bg-primary);
+    border-radius: var(--border-radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-md);
+}
+
+.pix-qr__placeholder {
+    text-align: center;
+    color: var(--text-secondary);
+}
+
+.pix-qr__placeholder svg {
+    margin: 0 auto var(--space-sm);
+}
+
+.pix-code {
+    width: 100%;
+    max-width: 400px;
+}
+
+.pix-code__input-group {
+    display: flex;
+    gap: var(--space-sm);
+}
+
+.pix-code__input {
+    flex: 1;
+    padding: var(--space-md);
+    border: 2px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: monospace;
+    font-size: var(--font-size-small);
+}
+
+.btn--copy {
+    padding: var(--space-md);
+    white-space: nowrap;
+}
+
+.pix-instructions {
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: var(--font-size-small);
+}
+
+.pix-instructions p {
+    margin-bottom: var(--space-xs);
+}
+
+/* Simulação DEV */
+.pix-simulation {
+    width: 100%;
+    padding-top: var(--space-lg);
+    border-top: 1px dashed var(--border-color);
+    text-align: center;
+}
+
+.pix-simulation__text {
+    font-size: var(--font-size-small);
+    color: var(--text-secondary);
+    margin-bottom: var(--space-md);
+}
+
+/* Status do Pagamento */
+.payment-status {
+    text-align: center;
+    padding: var(--space-xl);
+}
+
+.payment-status__icon {
+    margin-bottom: var(--space-md);
+}
+
+.payment-status__icon--pending {
+    color: var(--color-warning);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.payment-status__icon--success {
+    color: var(--color-success);
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.payment-status__text {
+    font-weight: var(--font-weight-medium);
+    color: var(--text-primary);
+}
+
+/* ============================================
+   CONFIRMAÇÃO DO AGENDAMENTO
+   ============================================ */
+.booking-step--success {
+    text-align: center;
+}
+
+.booking-success {
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.booking-success__icon {
+    color: var(--color-success);
+    margin-bottom: var(--space-lg);
+}
+
+.booking-success__title {
+    font-size: var(--font-size-h2);
+    color: var(--color-success);
+    margin-bottom: var(--space-md);
+}
+
+.booking-success__message {
+    color: var(--text-secondary);
+    margin-bottom: var(--space-xl);
+}
+
+.booking-success__details {
+    background-color: var(--bg-secondary);
+    border-radius: var(--border-radius-md);
+    padding: var(--space-xl);
+    margin-bottom: var(--space-xl);
+}
+
+.success-detail {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--space-sm) 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.success-detail:last-child {
+    border-bottom: none;
+}
+
+.success-detail__label {
+    color: var(--text-secondary);
+}
+
+.success-detail__value {
+    font-weight: var(--font-weight-medium);
+    color: var(--text-primary);
+}
+
+.booking-success__note {
+    font-size: var(--font-size-small);
+    color: var(--text-secondary);
+    margin-bottom: var(--space-xl);
+}
+
+.booking-success__actions {
+    display: flex;
+    gap: var(--space-md);
+    justify-content: center;
+}
+
+/* ============================================
+   RESPONSIVIDADE DO AGENDAMENTO
+   ============================================ */
+@media (max-width: 768px) {
+    .booking-progress__label {
+        display: none;
+    }
+    
+    .service-options,
+    .barber-options {
+        grid-template-columns: 1fr;
+    }
+    
+    .datetime-selector {
+        grid-template-columns: 1fr;
+    }
+    
+    .time-slots {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .pix-qr {
+        width: 150px;
+        height: 150px;
+    }
+    
+    .booking-success__actions {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+    .booking-progress__list {
+        min-width: auto;
+        justify-content: flex-start;
+    }
+    
+    .booking-progress__step {
+        padding: var(--space-sm);
+    }
+    
+    .time-slots {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .pix-code__input-group {
+        flex-direction: column;
+    }
+    
+    .barber-option__image,
+    .barber-option__icon {
+        width: 60px;
+        height: 60px;
+    }
+}
+
+/* ============================================
+   SMARTWATCH - WIZARD EM PASSOS
+   ============================================ */
+@media (max-width: 360px) {
+    .booking-progress {
+        display: none;
+    }
+    
+    .booking-step__title {
+        font-size: var(--font-size-h4);
+    }
+    
+    .booking-step__description {
+        display: none;
+    }
+    
+    .service-option__card {
+        flex-direction: column;
+        text-align: center;
+        padding: var(--space-md);
+    }
+    
+    .barber-option__card {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .time-slots {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .booking-step__actions {
+        flex-direction: column;
+    }
+    
+    .booking-step__actions .btn {
+        width: 100%;
+    }
+    
+    .btn--prev {
+        order: 2;
+    }
+    
+    .pix-qr {
+        width: 120px;
+        height: 120px;
+    }
+    
+    .booking-success__details {
+        padding: var(--space-md);
+    }
+}

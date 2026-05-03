@@ -1,0 +1,130 @@
+{
+  "_comment": "CONFIGURAÇÃO DO SITE - Barbearia Retrô Premium",
+  "mode": "complex",
+  "_mode_note": "Opções: 'simple' (2 páginas) ou 'complex' (5 páginas)",
+  
+  "info": {
+    "nome": "Barbearia Clássica",
+    "slogan": "Tradição em Cada Corte",
+    "descricao": "Barbearia premium com tradição desde 1925. Cortes clássicos, barba feita à navalha e atendimento exclusivo.",
+    "endereco": "Rua das Navalhas, 1925 - Centro",
+    "cidade": "São Paulo - SP",
+    "telefone": "+55 11 99999-9999",
+    "whatsapp": "+5511999999999",
+    "email": "contato@barbeariaclassica.com.br",
+    "horario_funcionamento": {
+      "segunda": "Fechado",
+      "terca": "09:00 - 19:00",
+      "quarta": "09:00 - 19:00",
+      "quinta": "09:00 - 19:00",
+      "sexta": "09:00 - 20:00",
+      "sabado": "09:00 - 18:00",
+      "domingo": "Fechado"
+    }
+  },
+  
+  "social": {
+    "instagram": "https://instagram.com/barbeariaclassica",
+    "facebook": "https://facebook.com/barbeariaclassica",
+    "whatsapp": "https://wa.me/5511999999999"
+  },
+  
+  "cores": {
+    "primaria": "#1A1A1A",
+    "secundaria": "#3D2914",
+    "terciaria": "#2C3E2D",
+    "fundo_principal": "#FAF8F3",
+    "fundo_alternativo": "#F5F0E6",
+    "fundo_escuro": "#1A1A1A",
+    "texto_principal": "#1A1A1A",
+    "texto_claro": "#F5F0E6",
+    "texto_secundario": "#4A4A4A",
+    "destaque": "#C9A962",
+    "destaque_hover": "#B87333",
+    "borda": "#D4D4D4",
+    "borda_escura": "#4A4A4A"
+  },
+  
+  "tipografia": {
+    "titulos": "'Playfair Display', Georgia, 'Times New Roman', serif",
+    "corpo": "'Inter', 'Helvetica Neue', Arial, sans-serif"
+  },
+  
+  "imagens": {
+    "_comment": "URLs de imagens royalty-free do Unsplash/Pexels",
+    "hero": "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=1920&q=80",
+    "sobre": "https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=800&q=80",
+    "servico_corte": "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&q=80",
+    "servico_barba": "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&q=80",
+    "servico_combo": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&q=80",
+    "barbeiro_1": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80",
+    "barbeiro_2": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&q=80",
+    "barbeiro_3": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&q=80",
+    "galeria_1": "https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=600&q=80",
+    "galeria_2": "https://images.unsplash.com/photo-1599351431613-18ef1fdd27e1?w=600&q=80",
+    "galeria_3": "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&q=80",
+    "galeria_4": "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&q=80"
+  },
+  
+  "servicos": [
+    {
+      "id": "corte-classico",
+      "nome": "Corte Clássico",
+      "descricao": "Corte tradicional com tesoura e navalha, acabamento perfeito",
+      "duracao": "45 min",
+      "preco": 65.00
+    },
+    {
+      "id": "barba-tradicional",
+      "nome": "Barba Tradicional",
+      "descricao": "Modelagem e acabamento à navalha com toalha quente",
+      "duracao": "30 min",
+      "preco": 45.00
+    },
+    {
+      "id": "combo-cavalheiro",
+      "nome": "Combo do Cavalheiro",
+      "descricao": "Corte clássico + barba tradicional com tratamento completo",
+      "duracao": "75 min",
+      "preco": 95.00
+    },
+    {
+      "id": "tratamento-capilar",
+      "nome": "Tratamento Capilar",
+      "descricao": "Hidratação e cuidados especiais para seus cabelos",
+      "duracao": "30 min",
+      "preco": 55.00
+    }
+  ],
+  
+  "barbeiros": [
+    {
+      "id": 1,
+      "nome": "Mestre Antônio",
+      "especialidade": "Cortes clássicos e navalha",
+      "experiencia": "25 anos",
+      "foto": "barbeiro_1"
+    },
+    {
+      "id": 2,
+      "nome": "Carlos Silva",
+      "especialidade": "Barba e tratamentos",
+      "experiencia": "15 anos",
+      "foto": "barbeiro_2"
+    },
+    {
+      "id": 3,
+      "nome": "João Pedro",
+      "especialidade": "Estilos modernos e criativos",
+      "experiencia": "10 anos",
+      "foto": "barbeiro_3"
+    }
+  ],
+  
+  "pix": {
+    "chave": "contato@barbeariaclassica.com.br",
+    "nome_recebedor": "Barbearia Classica LTDA",
+    "cidade": "SAO PAULO",
+    "modalidade": "EMAIL"
+  }
+}

@@ -1,0 +1,188 @@
+/**
+ * VARIÁVEIS CSS - Barbearia Clássica
+ * Paleta de cores e tipografia retrô premium
+ */
+
+:root {
+    /* ============================================
+       CORES PRIMÁRIAS - Tons Escuros Clássicos
+       ============================================ */
+    --color-primary: #1A1A1A;
+    --color-primary-light: #2D2D2D;
+    --color-primary-dark: #0D0D0D;
+    
+    /* Marrom Café - Alternativa primária */
+    --color-brown: #3D2914;
+    --color-brown-light: #5A3D1F;
+    --color-brown-dark: #261A0C;
+    
+    /* Verde Musgo - Terciária */
+    --color-moss: #2C3E2D;
+    --color-moss-light: #3D523E;
+    --color-moss-dark: #1B261C;
+    
+    /* ============================================
+       CORES SECUNDÁRIAS - Tons Claros Retrô
+       ============================================ */
+    --color-cream: #F5F0E6;
+    --color-cream-dark: #E8E0D0;
+    --color-parchment: #E8E0D0;
+    --color-ivory: #FAF8F3;
+    --color-beige: #D4C4A8;
+    
+    /* ============================================
+       CORES DE DESTAQUE - Metálicas
+       ============================================ */
+    --color-gold: #C9A962;
+    --color-gold-light: #D4BC7E;
+    --color-gold-dark: #A68B4B;
+    --color-copper: #B87333;
+    --color-bronze: #8B7355;
+    
+    /* ============================================
+       CORES NEUTRAS
+       ============================================ */
+    --color-gray-dark: #4A4A4A;
+    --color-gray-medium: #8B8B8B;
+    --color-gray-light: #D4D4D4;
+    --color-white: #FFFFFF;
+    --color-black: #000000;
+    
+    /* ============================================
+       CORES SEMÂNTICAS
+       ============================================ */
+    --color-success: #2C5F2D;
+    --color-success-light: #4A7F4B;
+    --color-error: #8B2635;
+    --color-error-light: #B53A4C;
+    --color-warning: #B8860B;
+    --color-info: #4A6741;
+    
+    /* ============================================
+       CORES DE APLICAÇÃO
+       ============================================ */
+    --bg-primary: var(--color-ivory);
+    --bg-secondary: var(--color-cream);
+    --bg-dark: var(--color-primary);
+    --bg-alt: var(--color-parchment);
+    
+    --text-primary: var(--color-primary);
+    --text-secondary: var(--color-gray-dark);
+    --text-light: var(--color-cream);
+    --text-muted: var(--color-gray-medium);
+    
+    --accent-primary: var(--color-gold);
+    --accent-secondary: var(--color-copper);
+    --accent-hover: var(--color-gold-dark);
+    
+    --border-color: var(--color-gray-light);
+    --border-color-dark: var(--color-gray-dark);
+    
+    /* ============================================
+       TIPOGRAFIA
+       ============================================ */
+    --font-heading: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    --font-body: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+    
+    /* Tamanhos de fonte - Desktop */
+    --font-size-h1: 4rem;
+    --font-size-h2: 3rem;
+    --font-size-h3: 2rem;
+    --font-size-h4: 1.5rem;
+    --font-size-h5: 1.25rem;
+    --font-size-h6: 1rem;
+    --font-size-body: 1rem;
+    --font-size-small: 0.875rem;
+    --font-size-xs: 0.75rem;
+    
+    /* Pesos de fonte */
+    --font-weight-light: 300;
+    --font-weight-regular: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    
+    /* Altura de linha */
+    --line-height-tight: 1.2;
+    --line-height-normal: 1.6;
+    --line-height-relaxed: 1.8;
+    
+    /* Espaçamento entre letras */
+    --letter-spacing-tight: -0.02em;
+    --letter-spacing-normal: 0;
+    --letter-spacing-wide: 0.05em;
+    --letter-spacing-wider: 0.1em;
+    
+    /* ============================================
+       ESPAÇAMENTO
+       ============================================ */
+    --space-xs: 0.25rem;
+    --space-sm: 0.5rem;
+    --space-md: 1rem;
+    --space-lg: 1.5rem;
+    --space-xl: 2rem;
+    --space-2xl: 3rem;
+    --space-3xl: 4rem;
+    --space-4xl: 6rem;
+    --space-5xl: 8rem;
+    
+    /* ============================================
+       LAYOUT
+       ============================================ */
+    --container-max-width: 1200px;
+    --container-padding: 1.5rem;
+    
+    /* ============================================
+       BORDAS E SOMBRAS
+       ============================================ */
+    --border-radius-sm: 2px;
+    --border-radius-md: 4px;
+    --border-radius-lg: 8px;
+    
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.15);
+    --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.2);
+    
+    /* ============================================
+       TRANSIÇÕES
+       ============================================ */
+    --transition-fast: 150ms ease;
+    --transition-normal: 300ms ease;
+    --transition-slow: 500ms ease;
+    
+    /* ============================================
+       Z-INDEX
+       ============================================ */
+    --z-dropdown: 100;
+    --z-sticky: 200;
+    --z-fixed: 300;
+    --z-modal-backdrop: 400;
+    --z-modal: 500;
+    --z-popover: 600;
+    --z-tooltip: 700;
+}
+
+/* ============================================
+   VARIÁVEIS PARA TEMA ESCURO (opcional)
+   ============================================ */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg-primary: var(--color-primary);
+        --bg-secondary: var(--color-primary-light);
+        --text-primary: var(--color-cream);
+        --text-secondary: var(--color-gray-light);
+        --border-color: var(--color-gray-dark);
+    }
+}
+
+/* ============================================
+   REDUÇÃO DE MOVIMENTO
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --transition-fast: 0ms;
+        --transition-normal: 0ms;
+        --transition-slow: 0ms;
+    }
+}
