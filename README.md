@@ -112,7 +112,7 @@ npm start
 
 6. **Acesse o site**
 ```
-http://localhost:3000
+https://iuryfso.github.io/barbershop-retro/
 ```
 
 ## Modos de Operação
